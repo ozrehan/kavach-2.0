@@ -582,7 +582,9 @@ class HomePage extends StatelessWidget {
               say('$title mode on hai.');
             },
             child: Ink(
-              height: 146,
+              // Tall enough for a two-line title + two-line sub on a
+              // narrow phone card without overflowing.
+              height: 182,
               padding: const EdgeInsets.fromLTRB(8, 16, 8, 14),
               decoration: BoxDecoration(
                 gradient: selected && !_contrast
@@ -1095,7 +1097,8 @@ class HomePage extends StatelessWidget {
                 wide ? 28 : 16,
                 26,
               ),
-              child: Center(
+              child: Align(
+                alignment: Alignment.topCenter,
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 1080),
                   child: Column(
@@ -1106,8 +1109,11 @@ class HomePage extends StatelessWidget {
                         'Apna mode chuno',
                         'Blind, dyslexia ya elder — Kavach 2.0 usi hisaab se chalega',
                       ),
+                      // No CrossAxisAlignment.stretch here: this Row sits
+                      // in a scroll view (unbounded height), and stretch
+                      // forces infinite height, blanking the whole body.
+                      // Mode cards already have a fixed height.
                       Row(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           _modeCard(
                             'blind',
