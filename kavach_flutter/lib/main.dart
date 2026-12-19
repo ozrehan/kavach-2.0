@@ -11,6 +11,22 @@ import 'widgets/common.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // Never a silent blank page: any widget build error shows a clear
+  // message with a reload hint instead of empty space.
+  ErrorWidget.builder = (details) => Material(
+    color: const Color(0xFFF2F7F5),
+    child: Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Text(
+          'Kuch gadbad ho gayi. Page reload karo.\n'
+          'Something went wrong. Please reload the page.',
+          textAlign: TextAlign.center,
+          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
+        ),
+      ),
+    ),
+  );
   await settings.load();
   await apiKeys.load();
   await initializeClient();
