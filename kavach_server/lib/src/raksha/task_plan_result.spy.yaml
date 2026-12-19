@@ -1,0 +1,9 @@
+### Kaam Karo plan returned by the Dart task planner (not a table).
+class: TaskPlanResult
+fields:
+  action: String
+  title: String
+  steps: String
+  safety: String
+  spokenText: String
+  params: String
