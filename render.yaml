@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: kavach-2-0
+    env: static
+    buildCommand: bash build.sh
+    staticPublishPath: ./kavach_flutter/build/web
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
