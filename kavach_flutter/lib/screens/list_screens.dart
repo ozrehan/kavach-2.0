@@ -84,7 +84,7 @@ class _FamilyAlertsScreenState extends State<FamilyAlertsScreen> {
                 if (snap.hasError) {
                   return Center(
                     child: Text(
-                      'Server se connect nahi hua: ${snap.error}',
+                      'Server abhi nahi mila. Offline mode on hai — scan, scam check aur SOS chalega. Family alerts server judne par dikhenge.',
                       style: const TextStyle(fontSize: 18),
                     ),
                   );
@@ -251,7 +251,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                 if (snap.hasError) {
                   return Center(
                     child: Text(
-                      'Server se connect nahi hua: ${snap.error}',
+                      'Server abhi nahi mila. Offline mode on hai — scan, scam check aur SOS chalega. Family alerts server judne par dikhenge.',
                       style: const TextStyle(fontSize: 18),
                     ),
                   );
