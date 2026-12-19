@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="kavach_accessibility_description">Kavach 2.0 reads the phone screen aloud for blind and elderly users, and taps or scrolls only when the user asks by voice or button. Kavach 2.0 never enters PIN, OTP or password.</string>
+</resources>
