@@ -7,4 +7,6 @@ export PATH="$HOME/flutter/bin:$PATH"
 flutter config --enable-web
 cd kavach_flutter
 flutter pub get
-flutter build web --release
+# Self-host CanvasKit: CDN (gstatic) fetch failure/slowness left the
+# deployed app with a blank body on user networks.
+flutter build web --release --no-web-resources-cdn
